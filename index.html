@@ -25,7 +25,7 @@ h1 em{font-family:Newsreader,Georgia,serif;font-weight:500;color:var(--a);letter
 @keyframes in{to{opacity:1;transform:none}}
 .p:hover{transform:translateY(-5px);box-shadow:0 24px 48px -28px rgba(0,0,0,.45);border-color:transparent}
 .art{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
-.art svg{width:78%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.art svg{height:78%;width:auto;max-width:86%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .p:hover .art svg{transform:scale(1.05)}
 .a1{background:linear-gradient(135deg,#1a1640,#0e3b3e)}.a2{background:linear-gradient(135deg,#120f2e,#2b1d6b)}.a3{background:linear-gradient(135deg,#fff3d6,#e9e7ff)}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -41,47 +41,105 @@ footer{width:min(1040px,100% - 40px);margin:0 auto;padding:30px 0 50px;border-to
 footer a{color:var(--ink2)}
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}main{padding-top:48px}}
-@media (prefers-reduced-motion:reduce){.p{animation:none;opacity:1;transform:none}*{transition:none!important}}
+.p:nth-child(4){animation-delay:.24s}
+.art-link{display:block}
+.a4{background:linear-gradient(135deg,#eef3ff,#f7f5ef)}
+.name h2 a{color:inherit;text-decoration:none}
+.name h2 a:hover{color:var(--a)}
+.name{flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#059669}
+.live i{width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}80%,100%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
+.name .url{flex-basis:100%;order:3;margin-top:-2px}
+.btns,.quick{display:flex;flex-wrap:wrap;gap:8px}
+.btns{margin-top:12px}
+.quick{margin-top:26px}
+.b{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:.88rem;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.b:hover{transform:translateY(-1px);border-color:var(--a)}
+.b.primary{background:var(--a);border-color:var(--a);color:#fff}
+@media (prefers-color-scheme:dark){.b.primary{color:#0c0f14}.a4{background:linear-gradient(135deg,#141b2e,#1a1f2b)}}
+.grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.p,.live i{animation:none;opacity:1;transform:none}*{transition:none!important}}
+</style>
+<style id="netbar-css">
+.netbar{position:relative;z-index:60;display:flex;align-items:center;gap:14px;height:34px;padding:0 16px;background:#0b0d13;color:#c9cede;font:500 12.5px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;border-bottom:1px solid #1d2130;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.netbar::-webkit-scrollbar{display:none}
+.netbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;height:100%;transition:color .15s}
+.netbar a:hover{color:#fff}
+.netbar .nb-me{font-weight:650;color:#fff}
+.netbar .nb-mark{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#1b5fc4,#6d4bd8);color:#fff;font:700 9.5px/1 Inter,sans-serif;letter-spacing:.02em}
+.netbar .nb-sep{width:1px;height:14px;background:#2a2f40;flex:none}
+.netbar .nb-links{display:flex;align-items:center;gap:4px;height:100%}
+.netbar .nb-links a{padding:0 9px;border-radius:7px;height:24px}
+.netbar .nb-links a:hover{background:#171b27}
+.netbar .nb-links a[aria-current=page]{background:#1a2033;color:#fff;box-shadow:inset 0 0 0 1px #2c3550}
+.netbar .nb-links a[aria-current=page]::before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.netbar .nb-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.netbar .nb-code{padding:0 10px;height:22px;border:1px solid #2a2f40;border-radius:7px}
+.netbar .nb-code:hover{border-color:#4a5372}
+@media (max-width:640px){.netbar .nb-right .nb-cv{display:none}.netbar{gap:10px;padding:0 12px}}
+@media print{.netbar{display:none}}
 </style>
 </head>
 <body>
+<nav class="netbar" id="netbar" aria-label="Anirudh R: sites"><a class="nb-me" href="https://anirudhr.me" title="Research, publications and CV"><span class="nb-mark" aria-hidden="true">AR</span>Anirudh R</a><span class="nb-sep" aria-hidden="true"></span><span class="nb-links"><a href="https://anirudhr.tech" aria-current="page">Projects</a><a href="https://ragqrag.anirudhr.tech">RAGQRAG</a><a href="https://chatbot.anirudhr.tech">Siteseer</a><a href="https://edu.anirudhr.tech">Lumen</a></span><span class="nb-right"><a class="nb-cv" href="https://anirudhr.me/assets/cv/AnirudhRaju_CV.pdf">CV</a><a class="nb-code" href="https://github.com/itsgeneric/anirudhr-tech" title="Source on GitHub">Code ↗</a></span></nav>
 <main>
   <p class="eyebrow">anirudhr.tech</p>
   <h1>Things I've built, <em>ready to try.</em></h1>
   <p class="lede">Working demos of my projects. For my research, publications and CV, see <a href="https://anirudhr.me">anirudhr.me</a>.</p>
+  <div class="quick">
+    <a class="b primary" href="https://anirudhr.me">anirudhr.me</a>
+    <a class="b" href="https://anirudhr.me/#research">Research</a>
+    <a class="b" href="https://anirudhr.me/#publications">Publications</a>
+    <a class="b" href="https://anirudhr.me/assets/cv/AnirudhRaju_CV.pdf">CV (PDF)</a>
+    <a class="b" href="https://github.com/itsgeneric">GitHub</a>
+    <a class="b" href="mailto:anirudhraju7@gmail.com">Email</a>
+  </div>
 
   <div class="grid">
-    <a class="p" href="https://ragqrag.anirudhr.tech">
-      <div class="art a1"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="#5b6390" stroke-width="1.5" stroke-dasharray="3 5"><path d="M30 60C80 60 80 20 120 20s40 40 90 40"/><path d="M30 60h180"/><path d="M30 60c50 0 50 40 90 40s40-40 90-40"/></g><circle cx="30" cy="60" r="12" fill="#9d8ff5"/><circle cx="210" cy="60" r="14" fill="#3cc9c4"/><rect x="98" y="8" width="44" height="24" rx="7" fill="#338ced"/><rect x="98" y="48" width="44" height="24" rx="7" fill="#e76624"/><rect x="98" y="88" width="44" height="24" rx="7" fill="#00a888"/></svg></div>
+    <article class="p">
+      <a class="art-link" href="https://ragqrag.anirudhr.tech" tabindex="-1" aria-hidden="true"><div class="art a1"><svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="#5b6390" stroke-width="1.5" stroke-dasharray="3 5"><path d="M30 60C80 60 80 20 120 20s40 40 90 40"/><path d="M30 60h180"/><path d="M30 60c50 0 50 40 90 40s40-40 90-40"/></g><circle cx="30" cy="60" r="12" fill="#9d8ff5"/><circle cx="210" cy="60" r="14" fill="#3cc9c4"/><rect x="98" y="8" width="44" height="24" rx="7" fill="#338ced"/><rect x="98" y="48" width="44" height="24" rx="7" fill="#e76624"/><rect x="98" y="88" width="44" height="24" rx="7" fill="#00a888"/></svg></div></a>
       <div class="body">
-        <div class="name"><h2>RAGQRAG</h2><span class="url">ragqrag.anirudhr.tech</span></div>
+        <div class="name"><h2><a href="https://ragqrag.anirudhr.tech">RAGQRAG</a></h2><span class="live"><i></i>Live</span><span class="url">ragqrag.anirudhr.tech</span></div>
         <p>Vector RAG, knowledge-graph RAG and a plain LLM compared with the same generator and human-rated answers, plus grammar-structured circuits run on IBM quantum hardware.</p>
         <div class="tags"><i>RAG</i><i>Neo4j</i><i>Qiskit</i><i>Research</i></div>
-        <span class="go">Explore →</span>
+              <div class="btns"><a class="b primary" href="https://ragqrag.anirudhr.tech">Explore →</a><a class="b" href="https://github.com/itsgeneric/ragqrag">Code</a><a class="b" href="https://anirudhr.me/research/kg-rag.html">Write-up</a></div>
       </div>
-    </a>
-    <a class="p" href="https://chatbot.anirudhr.tech">
-      <div class="art a2"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="20" y="18" width="120" height="84" rx="10" fill="#1d1a44" stroke="#3a3480"/><rect x="32" y="32" width="70" height="7" rx="3" fill="#8b7dff"/><rect x="32" y="46" width="94" height="5" rx="2.5" fill="#3a3480"/><rect x="32" y="56" width="84" height="5" rx="2.5" fill="#3a3480"/><rect x="32" y="66" width="90" height="5" rx="2.5" fill="#3a3480"/><rect x="32" y="80" width="40" height="12" rx="6" fill="#2dd4c4" opacity=".8"/><rect x="128" y="40" width="94" height="28" rx="14" fill="#8b7dff"/><rect x="140" y="51" width="60" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="146" y="76" width="76" height="26" rx="13" fill="#0c2f30" stroke="#2dd4c4"/><circle cx="160" cy="89" r="3" fill="#2dd4c4"/><circle cx="172" cy="89" r="3" fill="#2dd4c4" opacity=".7"/><circle cx="184" cy="89" r="3" fill="#2dd4c4" opacity=".4"/></svg></div>
+    </article>
+    <article class="p">
+      <a class="art-link" href="https://chatbot.anirudhr.tech" tabindex="-1" aria-hidden="true"><div class="art a2"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="20" y="18" width="120" height="84" rx="10" fill="#1d1a44" stroke="#3a3480"/><rect x="32" y="32" width="70" height="7" rx="3" fill="#8b7dff"/><rect x="32" y="46" width="94" height="5" rx="2.5" fill="#3a3480"/><rect x="32" y="56" width="84" height="5" rx="2.5" fill="#3a3480"/><rect x="32" y="66" width="90" height="5" rx="2.5" fill="#3a3480"/><rect x="32" y="80" width="40" height="12" rx="6" fill="#2dd4c4" opacity=".8"/><rect x="128" y="40" width="94" height="28" rx="14" fill="#8b7dff"/><rect x="140" y="51" width="60" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="146" y="76" width="76" height="26" rx="13" fill="#0c2f30" stroke="#2dd4c4"/><circle cx="160" cy="89" r="3" fill="#2dd4c4"/><circle cx="172" cy="89" r="3" fill="#2dd4c4" opacity=".7"/><circle cx="184" cy="89" r="3" fill="#2dd4c4" opacity=".4"/></svg></div></a>
       <div class="body">
-        <div class="name"><h2>Siteseer</h2><span class="url">chatbot.anirudhr.tech</span></div>
+        <div class="name"><h2><a href="https://chatbot.anirudhr.tech">Siteseer</a></h2><span class="live"><i></i>Live</span><span class="url">chatbot.anirudhr.tech</span></div>
         <p>Chat with any website. It crawls politely, builds a report card (SEO, security headers, tech stack) and answers with citations to the exact page.</p>
         <div class="tags"><i>FastAPI</i><i>BM25</i><i>LLM</i><i>SSE</i></div>
-        <span class="go">Try it →</span>
+              <div class="btns"><a class="b primary" href="https://chatbot.anirudhr.tech">Try it →</a><a class="b" href="https://github.com/itsgeneric/aichatbot">Code</a><a class="b" href="https://github.com/itsgeneric/aichatbot#readme">How it works</a></div>
       </div>
-    </a>
-    <a class="p" href="https://edu.anirudhr.tech">
-      <div class="art a3"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="16" y="14" width="96" height="92" rx="12" fill="#fff" stroke="#e8e4d9"/><circle cx="64" cy="48" r="16" fill="#fcd34d"/><path d="M30 92l22-24 14 14 12-10 22 20" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/><g font-family="Inter,Arial" font-size="9" font-weight="700"><rect x="128" y="20" width="62" height="22" rx="11" fill="#4f46e5"/><text x="159" y="34" fill="#fff" text-anchor="middle">Topic</text><rect x="122" y="66" width="48" height="20" rx="10" fill="#e1f6ee" stroke="#059669"/><rect x="180" y="58" width="46" height="20" rx="10" fill="#fff6df" stroke="#f59e0b"/><rect x="170" y="92" width="52" height="20" rx="10" fill="#dff4f8" stroke="#0891b2"/></g><path d="M155 42l-9 24M165 42l35 16M165 42l28 50" stroke="#c9c3b3" stroke-width="1.5"/></svg></div>
+    </article>
+    <article class="p">
+      <a class="art-link" href="https://edu.anirudhr.tech" tabindex="-1" aria-hidden="true"><div class="art a3"><svg viewBox="0 0 240 120" aria-hidden="true"><rect x="16" y="14" width="96" height="92" rx="12" fill="#fff" stroke="#e8e4d9"/><circle cx="64" cy="48" r="16" fill="#fcd34d"/><path d="M30 92l22-24 14 14 12-10 22 20" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/><g font-family="Inter,Arial" font-size="9" font-weight="700"><rect x="128" y="20" width="62" height="22" rx="11" fill="#4f46e5"/><text x="159" y="34" fill="#fff" text-anchor="middle">Topic</text><rect x="122" y="66" width="48" height="20" rx="10" fill="#e1f6ee" stroke="#059669"/><rect x="180" y="58" width="46" height="20" rx="10" fill="#fff6df" stroke="#f59e0b"/><rect x="170" y="92" width="52" height="20" rx="10" fill="#dff4f8" stroke="#0891b2"/></g><path d="M155 42l-9 24M165 42l35 16M165 42l28 50" stroke="#c9c3b3" stroke-width="1.5"/></svg></div></a>
       <div class="body">
-        <div class="name"><h2>Lumen</h2><span class="url">edu.anirudhr.tech</span></div>
+        <div class="name"><h2><a href="https://edu.anirudhr.tech">Lumen</a></h2><span class="live"><i></i>Live</span><span class="url">edu.anirudhr.tech</span></div>
         <p>Visual study cards for any school topic: labelled diagrams, a grade-level explanation, a concept map, flashcards, a quiz and a printable worksheet.</p>
         <div class="tags"><i>EdTech</i><i>LLM</i><i>FLUX</i><i>Vanilla JS</i></div>
-        <span class="go">Learn something →</span>
+              <div class="btns"><a class="b primary" href="https://edu.anirudhr.tech">Learn something →</a><a class="b" href="https://github.com/itsgeneric/eduimagegenerator">Code</a><a class="b" href="https://github.com/itsgeneric/eduimagegenerator#readme">How it works</a></div>
       </div>
-    </a>
+    </article>
+
+    <article class="p">
+      <a class="art-link" href="https://anirudhr.me/research/blrmap.html" tabindex="-1" aria-hidden="true"><div class="art a4"><svg viewBox="0 0 240 120" aria-hidden="true"><g stroke="#cfd6e6" stroke-width="2"><path d="M20 20H220M20 60H220M20 100H220M50 10V110M110 10V110M170 10V110"/></g><path d="M20 100H50V60H110V20H220" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="100" r="7" fill="#2563eb"/><circle cx="220" cy="20" r="7" fill="#16181d"/></svg></div></a>
+      <div class="body">
+        <div class="name"><h2><a href="https://anirudhr.me/research/blrmap.html">BLRMap</a></h2><span class="url">Android app</span></div>
+        <p>Two-wheeler-aware routing for Bengaluru: turn-aware A* over the city's OpenStreetMap graph, tested on 175 origin–destination pairs. My own project, led with three junior students.</p>
+        <div class="tags"><i>Routing</i><i>A*</i><i>OpenStreetMap</i><i>Android</i></div>
+        <div class="btns"><a class="b primary" href="https://anirudhr.me/research/blrmap.html">Read the project →</a><a class="b" href="https://github.com/itsgeneric/BLRMap_Prototype">Code</a></div>
+      </div>
+    </article>
   </div>
 </main>
 <footer>
-  <span>Anirudh R · <a href="https://anirudhr.me">anirudhr.me</a> · <a href="https://github.com/itsgeneric">GitHub</a></span>
+  <span>Anirudh R · <a href="https://anirudhr.me">anirudhr.me</a> · <a href="https://github.com/itsgeneric">GitHub</a> · <a href="mailto:anirudhraju7@gmail.com">anirudhraju7@gmail.com</a></span>
+  <span><a href="https://ragqrag.anirudhr.tech">RAGQRAG</a> · <a href="https://chatbot.anirudhr.tech">Siteseer</a> · <a href="https://edu.anirudhr.tech">Lumen</a> · <a href="https://anirudhr.me/research/blrmap.html">BLRMap</a></span>
 </footer>
 </body>
 </html>
